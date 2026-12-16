@@ -1,0 +1,58 @@
+---
+---
+
+// 1. Change minima's built-in colours (must come BEFORE the import)
+$brand-color:      #3f5e45;   // links
+$text-color:       #111111;   // body text
+$background-color: #f5faf5;   // very light green page background
+
+@import "minima";
+
+// 2. Extra styling on top of the theme (comes AFTER the import)
+$green-dark: #1b5e20;
+
+.site-header {
+  background-color: $brand-color;
+  border-top: 5px solid $green-dark;
+}
+
+.site-title,
+.site-title:visited,
+.site-nav .page-link {
+  color: #fff;
+}
+
+.site-nav .menu-icon svg path {
+  fill: $brand-color;    // the mobile menu icon (its box is light, so white was invisible)
+}
+
+// On phones the menu drops down onto a light background, so use dark text there
+@include media-query($on-palm) {
+  .site-nav .page-link { color: $text-color; }
+}
+
+h1, h2, h3 {
+  color: #111111;
+
+}
+
+.site-footer {
+  border-top: 3px solid $brand-color;
+}
+
+// Code boxes: light green instead of minima's lavender
+pre,
+code,
+.highlighter-rouge .highlight {
+  background-color: #e6f0e7;
+  border-color: #c5d8c8;
+}
+
+pre > code {
+  background-color: transparent;
+}
+
+// Hide the extra "Home" heading; the intro in index.md is the page's title
+.home > .page-heading {
+  display: none;
+}

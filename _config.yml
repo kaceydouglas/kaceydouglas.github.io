@@ -1,0 +1,24 @@
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+sass:
+  quiet_deps: true
+  silence_deprecations: [import, global-builtin, color-functions]
+
+
+title: Kacey Douglas
+url: "https://kaceydouglas.github.io"
+description: Projects, writing, and reports
+
+# Default layouts so each file doesn't need one
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
